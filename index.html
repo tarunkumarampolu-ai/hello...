@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>A Different Hello</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #020617, #000);
+      color: #e5e7eb;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 32px;
+      max-width: 560px;
+      width: 92%;
+      box-shadow: 0 0 40px rgba(56,189,248,0.18);
+    }
+
+    h1 {
+      font-size: 22px;
+      color: #38bdf8;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    #typewriter {
+      font-size: 18px;
+      min-height: 90px;
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+
+    button {
+      margin-top: 18px;
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      color: #020617;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 10px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 8px 20px rgba(56,189,248,0.25);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(56,189,248,0.35);
+    }
+
+    pre {
+      background: #020617;
+      border: 1px solid #1e293b;
+      padding: 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      overflow-x: auto;
+      color: #22d3ee;
+      margin-top: 18px;
+    }
+
+    .hidden { display: none; }
+    .center { text-align: center; }
+
+    .fade {
+      animation: fadeIn 1.2s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .note {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card fade">
+
+  <h1>Hello, Lasya Priya 👋</h1>
+
+  <div id="typewriter"></div>
+
+  <div class="center">
+    <button id="nextBtn">Continue</button>
+  </div>
+
+  <div id="terminal" class="hidden fade">
+    <pre>
+booting connection.sys...
+
+const respect = true;
+const curiosity = true;
+const intention = "honest";
+
+if (respect && curiosity) {
+  console.log("I noticed you.");
+  console.log("I admired your perspective.");
+  console.log("So I chose effort over silence.");
+}
+
+output:
+"I would really like to get to know you better."
+    </pre>
+
+    <div class="center">
+      <button onclick="startGame()">A quick tech game?</button>
+    </div>
+  </div>
+
+  <div id="game" class="hidden fade center">
+    <h1>Just for fun</h1>
+    <p id="question"></p>
+    <button onclick="nextQuestion()">Next</button>
+  </div>
+
+  <div id="final" class="hidden fade center">
+    <h1>One Last Thing</h1>
+
+    <p>
+      I believe genuine connections start with respect,<br>
+      not pressure.
+    </p>
+
+    <p>
+      If you ever feel like talking and getting to know each other,<br>
+      I would honestly enjoy that.
+    </p>
+
+    <button onclick="showAbout()">Know a little about me</button>
+
+    <div id="about" class="hidden fade">
+      <p class="note">
+        I enjoy technology, creativity, and meaningful conversations.<br>
+        I believe good things are built slowly, honestly, and with respect.
+      </p>
+    </div>
+
+    <p class="note">
+      Either way, thank you for your time-Tarun Kumar.
+    </p>
+  </div>
+
+</div>
+
+<!-- Audio -->
+<audio id="typeSound" src="https://assets.mixkit.co/sfx/preview/mixkit-typewriter-soft-1125.mp3"></audio>
+<audio id="bgMusic" src="https://assets.mixkit.co/music/preview/mixkit-dreaming-big-31.mp3" loop></audio>
+
+<script>
+  const messages = [
+    "You don’t know me yet — and that’s completely okay.",
+    "I wanted to say hello in a thoughtful way.",
+    "Because first impressions deserve care.",
+    "And technology is a beautiful language.",
+    "This is simply curiosity, nothing more.",
+    "If this made you smile even slightly…",
+    "Then it was worth creating."
+  ];
+
+  let msgIndex = 0;
+  let charIndex = 0;
+  const speed = 32;
+  const typeDiv = document.getElementById("typewriter");
+  const nextBtn = document.getElementById("nextBtn");
+  const typeSound = document.getElementById("typeSound");
+  const bgMusic = document.getElementById("bgMusic");
+
+  bgMusic.volume = 0.25;
+
+  function typeText() {
+    if (charIndex < messages[msgIndex].length) {
+      typeDiv.innerHTML += messages[msgIndex].charAt(charIndex);
+      typeSound.currentTime = 0;
+      typeSound.play();
+      charIndex++;
+      setTimeout(typeText, speed);
+    }
+  }
+
+  typeText();
+
+  nextBtn.onclick = () => {
+    bgMusic.play();
+    msgIndex++;
+    if (msgIndex < messages.length) {
+      typeDiv.innerHTML = "";
+      charIndex = 0;
+      typeText();
+    } else {
+      nextBtn.style.display = "none";
+      document.getElementById("terminal").classList.remove("hidden");
+    }
+  };
+
+  const questions = [
+    "Dark mode or Light mode?",
+    "Coffee or Tea?",
+    "Music or Movies?"
+  ];
+
+  let qIndex = 0;
+
+  function startGame() {
+    document.getElementById("terminal").classList.add("hidden");
+    document.getElementById("game").classList.remove("hidden");
+    document.getElementById("question").innerText = questions[qIndex];
+  }
+
+  function nextQuestion() {
+    qIndex++;
+    if (qIndex < questions.length) {
+      document.getElementById("question").innerText = questions[qIndex];
+    } else {
+      document.getElementById("game").classList.add("hidden");
+      document.getElementById("final").classList.remove("hidden");
+    }
+  }
+
+  function showAbout() {
+    document.getElementById("about").classList.remove("hidden");
+  }
+</script>
+
+</body>
+</html>
